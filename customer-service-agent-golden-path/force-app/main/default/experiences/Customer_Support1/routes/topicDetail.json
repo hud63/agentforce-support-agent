@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "591fec77-7f93-4e03-9fc7-39f4afea0183",
+  "appPageId" : "74527ece-eef5-4c69-a2c5-69e67cf824af",
+  "configurationTags" : [ ],
+  "devName" : "Topic_Detail",
+  "id" : "0eb038e4-96e7-44cb-a432-e4b8d0467414",
+  "label" : "Topic Detail",
+  "routeType" : "topic",
+  "type" : "route",
+  "urlPrefix" : "topic"
+}

@@ -1,0 +1,11 @@
+{
+  "cmsSettings" : { },
+  "currentThemeId" : "7b6f91ab-17ab-4420-a528-d0d7ed81098c",
+  "headMarkup" : "<script type='text/javascript' src='/support/resource/CustomerServiceEmbeddedMessaging'></script>",
+  "id" : "74527ece-eef5-4c69-a2c5-69e67cf824af",
+  "isLockerServiceEnabled" : true,
+  "isRelaxedCSPLevel" : false,
+  "label" : "main",
+  "templateName" : "Service Community Template",
+  "type" : "appPage"
+}

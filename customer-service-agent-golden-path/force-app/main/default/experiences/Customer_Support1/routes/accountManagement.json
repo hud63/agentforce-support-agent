@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "a3be81cc-6968-4463-9e18-dd826a2ba819",
+  "appPageId" : "74527ece-eef5-4c69-a2c5-69e67cf824af",
+  "configurationTags" : [ ],
+  "devName" : "Account_Management",
+  "id" : "d0197c93-dd8f-4e19-ad9b-b3c31a590596",
+  "label" : "Account Management",
+  "routeType" : "account-management",
+  "type" : "route",
+  "urlPrefix" : "account-management"
+}

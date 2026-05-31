@@ -1,0 +1,9 @@
+# Keep this compact project deployable.
+# The upstream agent-script-recipes repo ignores **/future_recipes/**; this project does not.
+
+package.xml
+**/.sfdx/**
+**/.sf/**
+**/__tests__/**
+**/*.md
+reference-only/**

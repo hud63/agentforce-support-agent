@@ -1,0 +1,158 @@
+{
+  "activeBrandingSetId" : "6b1019fb-3868-4c56-b256-e6584fbe531e",
+  "customCSS" : "",
+  "developerName" : "service",
+  "id" : "7b6f91ab-17ab-4420-a528-d0d7ed81098c",
+  "label" : "Customer Service",
+  "layouts" : {
+    "Inner" : "d1cbfeda-2117-4a14-8383-729f8740a348",
+    "Login" : "bccbbbb6-d6fc-4721-9bd1-b8bfb93ba23a",
+    "ServiceNotAvailable" : "59149cd7-1e6e-4efe-a8a8-8c930c010cf0"
+  },
+  "type" : "theme",
+  "views" : [ {
+    "componentAttributes" : { },
+    "componentName" : "salesforceIdentity:loginBody2",
+    "id" : "bccbbbb6-d6fc-4721-9bd1-b8bfb93ba23a",
+    "label" : "Login",
+    "regions" : [ {
+      "id" : "1f49a91d-1b3c-4399-83c4-f408d2f2fb77",
+      "regionName" : "header",
+      "type" : "region"
+    }, {
+      "id" : "2e628171-ca70-4d7e-ba39-1cbfe718793f",
+      "regionName" : "content",
+      "type" : "region"
+    }, {
+      "id" : "c8965f75-2c25-4a9f-8b61-ad972bebfd77",
+      "regionName" : "footer",
+      "type" : "region"
+    } ],
+    "type" : "view"
+  }, {
+    "componentAttributes" : {
+      "IsDefaultHeaderHidden" : false,
+      "IsDefaultNotificationsHidden" : false,
+      "fixedPageWidth" : 1140,
+      "isPageWidthFixed" : true
+    },
+    "componentName" : "siteforce:serviceBody",
+    "id" : "d1cbfeda-2117-4a14-8383-729f8740a348",
+    "label" : "Default",
+    "regions" : [ {
+      "id" : "c0c2c4b2-ad2b-47e9-8e20-3f3242e2969d",
+      "regionName" : "customHeader",
+      "type" : "region"
+    }, {
+      "components" : [ {
+        "componentAttributes" : {
+          "contineActionLabel" : "Ask the community",
+          "continueLabel" : "Don’t see it?",
+          "crossObjectTypeaheadApiNames" : [ {
+            "isPublic" : true,
+            "name" : "KnowledgeArticleVersion"
+          }, {
+            "isPublic" : true,
+            "name" : "FeedItem"
+          }, {
+            "isPublic" : false,
+            "name" : "Case"
+          }, {
+            "isPublic" : true,
+            "name" : "CollaborationGroup"
+          } ],
+          "disableCrossObjectRelevance" : false,
+          "enableAutocomplete" : true,
+          "maxNumberOfResults" : 6,
+          "placeholder" : "Search...",
+          "questionResultsFirst" : false,
+          "showContinueAction" : true,
+          "showDetails" : false,
+          "showTopics" : true,
+          "signInActionLabel" : "Sign in to ask the community"
+        },
+        "componentName" : "forceCommunity:searchBox",
+        "id" : "89383f47-49fe-4c38-9fcd-faf3ee924f22",
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "f0aa81ff-3239-4bca-83c1-38297fdabbc6",
+      "regionName" : "search",
+      "type" : "region"
+    }, {
+      "components" : [ {
+        "componentAttributes" : {
+          "accountManagementLabel" : "Account Management",
+          "communityBuilderLabel" : "Experience Builder",
+          "communitySetupLabel" : "Salesforce Setup",
+          "contactSupportLabel" : "Contact Support",
+          "filterName" : "MyCases",
+          "homeLabel" : "Home",
+          "includeContactSupport" : true,
+          "includeMessages" : false,
+          "loginLabel" : "Login",
+          "logoutLabel" : "Logout",
+          "myAccountLabel" : "My Account",
+          "showAccountManagement" : true,
+          "showUserSettings" : true,
+          "userSettingsLabel" : "My Settings",
+          "viewProfileLabel" : "My Profile"
+        },
+        "componentName" : "selfService:userProfileMenu",
+        "id" : "2adae803-0030-45e2-b28d-38ead14b2b6e",
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "f9e70761-35e3-481f-bfe2-d2a62f60f9e7",
+      "regionName" : "profileMenu",
+      "type" : "region"
+    }, {
+      "components" : [ {
+        "componentAttributes" : {
+          "NavigationMenuEditorRefresh" : "",
+          "hideAppLauncher" : false,
+          "hideHomeText" : false
+        },
+        "componentName" : "forceCommunity:globalNavigation",
+        "id" : "a2a62180-3899-46a9-be76-1f096816eb0f",
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "59902b0c-e70c-436b-b148-3f1658a4391b",
+      "regionName" : "navBar",
+      "type" : "region"
+    }, {
+      "id" : "e580ddd4-c246-46c6-a762-7da4f8aa10fa",
+      "regionName" : "customRegion",
+      "type" : "region"
+    }, {
+      "id" : "5b2571e4-a647-47ec-a6a4-0afeeaa22899",
+      "regionName" : "footer",
+      "type" : "region"
+    } ],
+    "type" : "view"
+  }, {
+    "componentAttributes" : {
+      "fixedPageWidth" : 1170,
+      "headerBgColor" : "rgba(0, 0, 0, 0)",
+      "isHeaderPinned" : false,
+      "isHeroUnderHeader" : false,
+      "isPageWidthFixed" : true,
+      "showHeader" : true,
+      "showHero" : true
+    },
+    "componentName" : "siteforce:themeLayoutStarter",
+    "id" : "59149cd7-1e6e-4efe-a8a8-8c930c010cf0",
+    "label" : "ServiceNotAvailable",
+    "regions" : [ {
+      "id" : "d92c5f95-64c0-4fd4-ba62-cb2ba139db38",
+      "regionName" : "themeHeader",
+      "type" : "region"
+    }, {
+      "id" : "7ee02cea-96d5-4203-99d5-aed529a11007",
+      "regionName" : "themeFooter",
+      "type" : "region"
+    } ],
+    "type" : "view"
+  } ]
+}

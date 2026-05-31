@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlannerBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>A next-gen agent for Coral Cloud Resort that provides local weather updates, shares information about local events, and helps guests with resort facility hours.</description>
+    <localTopicLinks>
+        <genAiPluginName>agent_router_16jdM000003E1Ab</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>ambiguous_question_16jdM000003E1Ab</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>local_events_16jdM000003E1Ab</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>local_weather_16jdM000003E1Ab</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>off_topic_16jdM000003E1Ab</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>resort_hours_16jdM000003E1Ab</genAiPluginName>
+    </localTopicLinks>
+    <localTopics>
+        <fullName>off_topic_16jdM000003E1Ab</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Redirect conversation to relevant subagents when user request goes off-topic</description>
+        <developerName>off_topic_16jdM000003E1Ab</developerName>
+        <genAiPluginInstructions>
+            <description>You are a helpful assistant for Coral Cloud Resort. You provide local weather updates, share information about local events, and help guests find resort facility hours.</description>
+            <developerName>instruction0_179dM000004U8aX</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179dM000004U8aX</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>off_topic</localDeveloperName>
+        <masterLabel>Off Topic</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>local_events_16jdM000003E1Ab</fullName>
+        <canEscalate>false</canEscalate>
+        <description>This subagent provides details about local events happening outside of Coral Cloud Resort in Port Aurelia.</description>
+        <developerName>local_events_16jdM000003E1Ab</developerName>
+        <genAiPluginInstructions>
+            <description>You are a helpful assistant for Coral Cloud Resort. You provide local weather updates, share information about local events, and help guests find resort facility hours.</description>
+            <developerName>instruction0_179dM000004U8aY</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179dM000004U8aY</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>local_events</localDeveloperName>
+        <masterLabel>Local Events</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>local_weather_16jdM000003E1Ab</fullName>
+        <canEscalate>false</canEscalate>
+        <description>This subagent addresses customer inquiries related to current and forecast weather conditions at Coral Cloud Resort.</description>
+        <developerName>local_weather_16jdM000003E1Ab</developerName>
+        <genAiPluginInstructions>
+            <description>You are a helpful assistant for Coral Cloud Resort. You provide local weather updates, share information about local events, and help guests find resort facility hours.</description>
+            <developerName>instruction0_179dM000004U8aZ</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179dM000004U8aZ</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>local_weather</localDeveloperName>
+        <masterLabel>Local Weather</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>agent_router_16jdM000003E1Ab</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Welcome the user and determine the appropriate subagent based on user input</description>
+        <developerName>agent_router_16jdM000003E1Ab</developerName>
+        <genAiPluginInstructions>
+            <description>You are a helpful assistant for Coral Cloud Resort. You provide local weather updates, share information about local events, and help guests find resort facility hours.</description>
+            <developerName>instruction0_179dM000004U8aa</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179dM000004U8aa</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>agent_router</localDeveloperName>
+        <masterLabel>Agent Router</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>ambiguous_question_16jdM000003E1Ab</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Redirect conversation to relevant subagents when user request is too ambiguous</description>
+        <developerName>ambiguous_question_16jdM000003E1Ab</developerName>
+        <genAiPluginInstructions>
+            <description>You are a helpful assistant for Coral Cloud Resort. You provide local weather updates, share information about local events, and help guests find resort facility hours.</description>
+            <developerName>instruction0_179dM000004U8ab</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179dM000004U8ab</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>ambiguous_question</localDeveloperName>
+        <masterLabel>Ambiguous Question</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>resort_hours_16jdM000003E1Ab</fullName>
+        <canEscalate>false</canEscalate>
+        <description>This subagent helps guests find operating hours and reservation requirements for resort facilities at Coral Cloud Resort.</description>
+        <developerName>resort_hours_16jdM000003E1Ab</developerName>
+        <genAiPluginInstructions>
+            <description>You are a helpful assistant for Coral Cloud Resort. You provide local weather updates, share information about local events, and help guests find resort facility hours.</description>
+            <developerName>instruction0_179dM000004U8ac</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179dM000004U8ac</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>resort_hours</localDeveloperName>
+        <masterLabel>Resort Hours</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <masterLabel>Local Info Agent</masterLabel>
+    <plannerType>Atlas__ConcurrentMultiAgentOrchestration</plannerType>
+</GenAiPlannerBundle>

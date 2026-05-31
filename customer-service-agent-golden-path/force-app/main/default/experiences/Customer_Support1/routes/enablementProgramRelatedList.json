@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "1e180aa3-c251-48b9-aab3-e6498c0b8230",
+  "appPageId" : "74527ece-eef5-4c69-a2c5-69e67cf824af",
+  "configurationTags" : [ ],
+  "devName" : "Enablement_Program_Related_List",
+  "id" : "99d32aa4-773b-4e0a-bb2d-ea69f0447e9a",
+  "label" : "Enablement Program Related List",
+  "routeType" : "relatedlist-0Qo",
+  "type" : "route",
+  "urlPrefix" : "enablementprogram"
+}

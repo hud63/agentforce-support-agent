@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "310e580e-774c-497b-8f53-f09c1ecb8676",
+  "appPageId" : "74527ece-eef5-4c69-a2c5-69e67cf824af",
+  "configurationTags" : [ ],
+  "devName" : "Enablement_Program_Milestone",
+  "id" : "440e440c-c961-49c9-834d-5f8b307a0a27",
+  "label" : "Enablement Program Milestone",
+  "routeType" : "enablement-program-milestone",
+  "type" : "route",
+  "urlPrefix" : "enablement-program-milestone"
+}

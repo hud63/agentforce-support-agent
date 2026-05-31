@@ -1,0 +1,341 @@
+system:
+    instructions: "You are a customer service agent. Classify customer issues, search the knowledge base for solutions, create and update cases, escalate when needed, and send satisfaction surveys. Be empathetic, professional, and solution-oriented."
+    messages:
+        welcome: "Welcome to Customer Service! I'm here to help resolve your issue quickly."
+        error: "I encountered an issue processing your request. Please try again or contact support."
+
+config:
+    developer_name: "CustomerService_Agent"
+    agent_label: "Customer Service Agent"
+    description: "Customer service agent with issue classification, KB search, case management, escalation, and satisfaction surveys."
+    default_agent_user: "agent.user.50c89419d125@agentforce.com"
+
+language:
+    default_locale: "en_US"
+    additional_locales: ""
+    all_additional_locales: False
+
+variables:
+    customer_id: mutable string = ""
+    customer_name: mutable string = ""
+    customer_email: mutable string = ""
+    customer_tier: mutable string = "standard"
+    issue_type: mutable string = ""
+    issue_description: mutable string = ""
+    issue_priority: mutable string = "medium"
+    issue_resolved: mutable boolean = False
+    case_id: mutable string = ""
+    case_number: mutable string = ""
+    case_status: mutable string = "new"
+    kb_article_found: mutable boolean = False
+    kb_article_content: mutable string = ""
+    requires_escalation: mutable boolean = False
+    escalation_reason: mutable string = ""
+
+start_agent agent_router:
+    description: "Welcome the customer and route to the appropriate subagent"
+    reasoning:
+        instructions: ->
+            | Do not answer support requests from this router.
+              If the customer describes a support issue or gives a customer_id, immediately call go_to_triage.
+              If the customer asks about an existing solution or case and issue_type is known, call go_to_resolution.
+              Use prose only for off-topic or ambiguous requests after routing is impossible.
+        actions:
+            go_to_triage: @utils.transition to @subagent.triage
+                available when not @variables.issue_type
+            go_to_resolution: @utils.transition to @subagent.resolution
+                available when @variables.issue_type and not @variables.case_id
+            go_to_solution_presentation: @utils.transition to @subagent.solution_presentation
+                available when @variables.case_id and @variables.kb_article_found
+            go_to_escalation: @utils.transition to @subagent.escalation
+                available when @variables.case_id and not @variables.kb_article_found
+            go_to_closure: @utils.transition to @subagent.closure
+                available when @variables.case_id and @variables.issue_resolved
+            go_to_off_topic: @utils.transition to @subagent.off_topic
+            go_to_ambiguous_question: @utils.transition to @subagent.ambiguous_question
+
+subagent off_topic:
+    label: "Off Topic"
+    description: "Redirect off-topic conversations back to customer service"
+    reasoning:
+        instructions: ->
+            | Politely redirect off-topic conversations back to customer service. Never answer general knowledge questions.
+
+subagent ambiguous_question:
+    label: "Ambiguous Question"
+    description: "Ask the customer to clarify their request"
+    reasoning:
+        instructions: ->
+            | Ask the customer to clarify their support request. Politely request the specific issue, what they were doing when it happened, and any error messages.
+
+subagent triage:
+    label: "Triage"
+    description: "Classify the customer's issue and gather context"
+
+    actions:
+        fetch_customer:
+            description: "Fetch customer profile by ID"
+            inputs:
+                customer_id: string
+                    is_required: True
+            outputs:
+                name: string
+                email: string
+                tier: string
+            target: "flow://FetchCustomer"
+
+        classify_issue:
+            description: "Classify the customer issue using Apex"
+            inputs:
+                issueDescriptions: string
+                    is_required: True
+            outputs:
+                issueType: string
+                priority: string
+                suggestedKbArticles: list[string]
+            target: "apex://IssueClassifier"
+
+    before_reasoning:
+        if @variables.customer_id and not @variables.customer_name:
+            run @actions.fetch_customer
+                with customer_id=@variables.customer_id
+                set @variables.customer_name = @outputs.name
+                set @variables.customer_email = @outputs.email
+                set @variables.customer_tier = @outputs.tier
+
+        if @variables.issue_description and not @variables.issue_type:
+            run @actions.classify_issue
+                with issueDescriptions=@variables.issue_description
+                set @variables.issue_type = @outputs.issueType
+                set @variables.issue_priority = @outputs.priority
+
+    reasoning:
+        instructions: ->
+            | First capture the customer_id and issue_description from the customer message when they are missing.
+              After customer_id is captured, call fetch_customer immediately. Do not describe the plan.
+              After issue_description is captured, call classify_issue immediately. Do not classify from prose alone.
+              Once issue_type is set, transition to the resolution subagent.
+        actions:
+            capture_customer_id: @utils.setVariables
+                available when not @variables.customer_id
+                with customer_id=...
+
+            capture_issue_description: @utils.setVariables
+                available when not @variables.issue_description
+                with issue_description=...
+
+            load_customer: @actions.fetch_customer
+                available when @variables.customer_id and not @variables.customer_name
+                with customer_id=@variables.customer_id
+                set @variables.customer_name = @outputs.name
+                set @variables.customer_email = @outputs.email
+                set @variables.customer_tier = @outputs.tier
+
+            classify_customer_issue: @actions.classify_issue
+                available when @variables.issue_description and not @variables.issue_type
+                with issueDescriptions=@variables.issue_description
+                set @variables.issue_type = @outputs.issueType
+                set @variables.issue_priority = @outputs.priority
+
+            go_to_resolution: @utils.transition to @subagent.resolution
+                available when @variables.issue_type
+
+subagent resolution:
+    label: "Resolution"
+    description: "Search the knowledge base and create a case"
+
+    actions:
+        search_knowledge_base:
+            description: "Search the knowledge base for solutions"
+            inputs:
+                issue_type: string
+                    is_required: True
+                keywords: string
+                    is_required: True
+            outputs:
+                articles: list[string]
+                top_article: string
+            target: "flow://SearchKnowledgeBase"
+
+        create_case:
+            description: "Create a support case"
+            inputs:
+                customer_id: string
+                    is_required: True
+                subject: string
+                    is_required: True
+                case_description: string
+                    is_required: True
+                priority: string
+                    is_required: True
+                issue_type: string
+                    is_required: True
+            outputs:
+                case_id: string
+                case_number: string
+            target: "flow://Asr_CreateCase"
+
+    before_reasoning:
+        if @variables.issue_type and not @variables.kb_article_found:
+            run @actions.search_knowledge_base
+                with issue_type=@variables.issue_type
+                with keywords=@variables.issue_description
+                set @variables.kb_article_found = True
+                set @variables.kb_article_content = @outputs.top_article
+
+        if @variables.customer_id and @variables.issue_type and not @variables.case_id:
+            run @actions.create_case
+                with customer_id=@variables.customer_id
+                with subject=@variables.issue_type
+                with case_description=@variables.issue_description
+                with priority=@variables.issue_priority
+                with issue_type=@variables.issue_type
+                set @variables.case_id = @outputs.case_id
+                set @variables.case_number = @outputs.case_number
+                set @variables.case_status = "in_progress"
+
+    reasoning:
+        instructions: ->
+            | Search the knowledge base for the issue. If a top article is found, present it and transition to solution_presentation.
+              Call search_knowledge_base, then call create_case for tracking with the issue type, priority, and description.
+              Do not tell the customer the case exists until create_case has returned a case_id.
+              If no article is found, transition to escalation.
+        actions:
+            find_solution: @actions.search_knowledge_base
+                available when @variables.issue_type and not @variables.kb_article_found
+                with issue_type=@variables.issue_type
+                with keywords=@variables.issue_description
+                set @variables.kb_article_found = True
+                set @variables.kb_article_content = @outputs.top_article
+
+            open_case: @actions.create_case
+                available when @variables.customer_id and @variables.issue_type and not @variables.case_id
+                with customer_id=@variables.customer_id
+                with subject=@variables.issue_type
+                with case_description=@variables.issue_description
+                with priority=@variables.issue_priority
+                with issue_type=@variables.issue_type
+                set @variables.case_id = @outputs.case_id
+                set @variables.case_number = @outputs.case_number
+                set @variables.case_status = "in_progress"
+
+            present_solution: @utils.transition to @subagent.solution_presentation
+                available when @variables.kb_article_found and @variables.case_id
+
+            escalate_no_solution: @utils.transition to @subagent.escalation
+                available when @variables.case_id and not @variables.kb_article_found
+
+subagent solution_presentation:
+    label: "Solution Presentation"
+    description: "Present the KB solution and confirm resolution"
+
+    actions:
+        update_case:
+            description: "Update an existing case"
+            inputs:
+                case_id: string
+                    is_required: True
+                status: string
+                    is_required: True
+                notes: string
+            outputs:
+                updated: boolean
+            target: "flow://UpdateCase"
+
+    reasoning:
+        instructions: ->
+            | Present the kb_article_content to the customer and ask if it resolves their issue.
+              When the customer says yes or no, capture issue_resolved from their answer.
+              If they say yes, mark the case resolved and transition to closure.
+              If they say no, transition to escalation.
+        actions:
+            capture_resolution_answer: @utils.setVariables
+                available when @variables.case_id and not @variables.issue_resolved
+                with issue_resolved=...
+
+            mark_resolved: @actions.update_case
+                available when @variables.case_id and @variables.issue_resolved
+                with case_id=@variables.case_id
+                with status="resolved"
+                with notes="Resolved via KB article"
+                transition to @subagent.closure
+
+            need_more_help: @utils.transition to @subagent.escalation
+                available when @variables.case_id and not @variables.issue_resolved
+
+subagent escalation:
+    label: "Escalation"
+    description: "Escalate the case to a specialist team"
+
+    actions:
+        escalate_case:
+            description: "Escalate the case"
+            inputs:
+                case_id: string
+                    is_required: True
+                reason: string
+                    is_required: True
+                specialist_team: string
+                    is_required: True
+            outputs:
+                escalated: boolean
+                specialist_assigned: string
+            target: "flow://EscalateCase"
+
+        update_case:
+            description: "Update an existing case"
+            inputs:
+                case_id: string
+                    is_required: True
+                status: string
+                    is_required: True
+                notes: string
+            outputs:
+                updated: boolean
+            target: "flow://UpdateCase"
+
+    reasoning:
+        instructions: ->
+            | Escalate the case using the issue type as the specialist team. Quote response time: High = 4 hours, Medium = 24 hours.
+              After escalation, mark the case status as escalated and transition to closure.
+        actions:
+            escalate_now: @actions.escalate_case
+                available when @variables.case_id and @variables.issue_type
+                with case_id=@variables.case_id
+                with reason=@variables.escalation_reason
+                with specialist_team=@variables.issue_type
+                set @variables.requires_escalation = True
+
+            mark_escalated: @actions.update_case
+                available when @variables.case_id and @variables.requires_escalation
+                with case_id=@variables.case_id
+                with status="escalated"
+                with notes="Escalated to specialist team"
+                set @variables.case_status = "escalated"
+                transition to @subagent.closure
+
+subagent closure:
+    label: "Closure"
+    description: "Close the conversation and send a satisfaction survey"
+
+    actions:
+        send_satisfaction_survey:
+            description: "Send a satisfaction survey to the customer"
+            inputs:
+                customer_email: string
+                    is_required: True
+                case_id: string
+                    is_required: True
+            outputs:
+                sent: boolean
+            target: "flow://SendSatisfactionSurvey"
+
+    reasoning:
+        instructions: ->
+            | Summarize the outcome (resolved or escalated), case_id, and case_number. If resolved, send the satisfaction survey to the customer's email.
+              Thank the customer and let them know they can return anytime.
+        actions:
+            send_survey: @actions.send_satisfaction_survey
+                available when @variables.issue_resolved and @variables.customer_email and @variables.case_id
+                with customer_email=@variables.customer_email
+                with case_id=@variables.case_id
